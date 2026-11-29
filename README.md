@@ -21,4 +21,3 @@ Simple countdown timer for anything, from 5 minutes up to 10 hours.
 - Shows how long ago the timer finished
 
 Only works while the app is open.
-root of the repo.
