@@ -21,5 +21,4 @@ Simple countdown timer for anything, from 5 minutes up to 10 hours.
 - Shows how long ago the timer finished
 
 Only works while the app is open.
-
-Files: `application.fam`, `cook_timer.c` and `countdown_icon.png` must sit in the root of the repo.
+root of the repo.
