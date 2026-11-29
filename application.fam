@@ -1,0 +1,13 @@
+App(
+    appid="cook_timer",
+    name="Countdown Timer",
+    fap_icon="countdown_icon.png",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="cook_timer_app",
+    requires=[
+        "gui",
+        "notification",
+    ],
+    stack_size=2 * 1024,
+    fap_category="Tools",
+)
