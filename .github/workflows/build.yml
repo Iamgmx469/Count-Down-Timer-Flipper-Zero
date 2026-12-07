@@ -1,0 +1,37 @@
+name: Build FAP
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      fw_version:
+        description: "Unleashed version number (e.g. 097)"
+        required: true
+        default: "097"
+
+permissions:
+  contents: read
+
+env:
+  FW_VERSION: ${{ inputs.fw_version || '097' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build for Unleashed
+        id: build
+        uses: flipperdevices/flipperzero-ufbt-action@v0.1.4
+        with:
+          sdk-hw-target: f7
+          sdk-url: https://github.com/DarkFlippers/unleashed-firmware/releases/download/unlshd-${{ env.FW_VERSION }}/flipper-z-f7-sdk-unlshd-${{ env.FW_VERSION }}.zip
+
+      - name: Upload .fap
+        uses: actions/upload-artifact@v4
+        with:
+          name: countdown_timer-unleashed-${{ env.FW_VERSION }}
+          path: ${{ steps.build.outputs.fap-dir }}/*.fap
+          if-no-files-found: error
